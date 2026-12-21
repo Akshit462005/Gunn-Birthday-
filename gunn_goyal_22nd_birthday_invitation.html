@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180f24">
+<title>You're Invited | Gunn Goyal turns 22</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#f8edf1;--muted:#d9c5d0;--gold:#e8c58b;--rose:#d98ba4;--plum:#241329}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% 15%,#563044 0%,#2b1830 42%,#120e1b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 0.65px,transparent .65px);background-size:23px 23px}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:34px 18px;position:relative}
+.glow{position:absolute;width:480px;height:480px;border-radius:50%;background:#d98ba4;filter:blur(130px);opacity:.13;top:10%;left:50%;transform:translateX(-50%)}
+.content{width:min(100%,760px);text-align:center;position:relative;z-index:1}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:10px;color:var(--gold);font-weight:700;margin-bottom:26px}
+h1{font:600 clamp(30px,5vw,48px)/1.15 'Playfair Display',serif;margin:0 0 12px}
+.sub{color:var(--muted);font-size:14px;letter-spacing:.04em;margin:0 0 32px}
+.envelope-scene{height:330px;display:flex;justify-content:center;align-items:center;perspective:1100px;margin:0 auto 22px}
+.envelope{width:min(490px,88vw);height:275px;position:relative;cursor:pointer;filter:drop-shadow(0 24px 32px #08050c99);transition:transform .4s}
+.envelope:hover{transform:translateY(-4px)}
+.env-back{position:absolute;inset:0;background:linear-gradient(135deg,#b66d86,#7f405e);border-radius:8px}
+.letter{position:absolute;left:5%;width:90%;height:245px;bottom:12px;background:#fff8f0;color:#392333;border-radius:5px;padding:25px 20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 20px #1a0c1d33;transition:transform 1s cubic-bezier(.2,.8,.2,1),bottom 1s;z-index:2}
+.letter .mini{font-size:9px;letter-spacing:.3em;color:#a36c7d;text-transform:uppercase;font-weight:700}
+.letter .name{font:600 clamp(28px,5vw,42px) 'Playfair Display',serif;color:#542b43;margin:10px 0 4px}
+.letter .turn{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:#9c6577}
+.letter .rule{width:60px;height:1px;background:#d9b6a9;margin:15px 0}
+.letter .teaser{font:italic 14px 'Playfair Display',serif;color:#795568}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#a85f7b,#713a58);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3;border-radius:0 0 8px 8px}
+.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#d49aab,#9b5672);clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top;transition:transform .85s cubic-bezier(.2,.7,.2,1);z-index:4;filter:brightness(1.04)}
+.seal{position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f8dfb6,#b77b48 75%);color:#62334a;border:2px solid #f4d9ad;box-shadow:0 3px 12px #32152d66;font:600 20px 'Playfair Display',serif;transition:opacity .3s}
+.open .env-flap{transform:rotateX(180deg);z-index:1}
+.open .letter{transform:translateY(-175px);bottom:15px;transition-delay:.25s}
+.open .seal{opacity:0;pointer-events:none}
+.hint{font-size:11px;color:#d7b9c7;letter-spacing:.12em;text-transform:uppercase;margin-top:0}
+.invite{display:none;text-align:center;margin:26px auto 0;padding:34px clamp(22px,5vw,54px);max-width:590px;border:1px solid #d8b47a66;border-radius:12px;background:linear-gradient(145deg,#fff9f2,#f3e5e3);color:#3d2636;box-shadow:0 18px 60px #09050b66;animation:rise .8s ease both}
+.opened .invite{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.invite .topline{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#a36c7d;font-weight:700}
+.invite h2{font:600 clamp(38px,7vw,60px)/1.1 'Playfair Display',serif;margin:13px 0 4px;color:#542b43}
+.invite .age{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a36c7d}
+.invite .message{font:italic 17px/1.6 'Playfair Display',serif;margin:22px auto;color:#69495c;max-width:430px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.detail{padding:15px 10px;border-top:1px solid #dec9c5;border-bottom:1px solid #dec9c5}
+.detail strong{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a36c7d;margin-bottom:7px}
+.detail span{font:600 17px 'Playfair Display',serif}
+.venue{font:600 19px 'Playfair Display',serif;margin:8px 0 4px;color:#542b43}
+.location{font-size:13px;color:#8d6d7d}
+.footer{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a36c7d;margin-top:25px}
+.openbtn{border:1px solid #e8c58b;background:transparent;color:#f8edf1;padding:12px 23px;border-radius:40px;font:600 11px 'DM Sans';letter-spacing:.15em;text-transform:uppercase;cursor:pointer;margin-top:13px;transition:.25s}
+.openbtn:hover{background:#e8c58b;color:#241329}
+.spark{position:absolute;color:#e8c58b;opacity:.7;font-size:16px;animation:twinkle 3s infinite ease-in-out}
+.s1{top:14%;left:12%}.s2{top:25%;right:12%;animation-delay:1s}.s3{bottom:14%;left:17%;animation-delay:1.8s}.s4{bottom:18%;right:16%;animation-delay:.5s}
+@keyframes twinkle{50%{opacity:.2;transform:scale(.7)}}
+@media(max-width:520px){.envelope-scene{height:285px}.envelope{height:230px}.letter{height:205px}.open .letter{transform:translateY(-145px)}.details{gap:8px}.detail span{font-size:15px}.invite{padding-top:28px;padding-bottom:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="glow"></div><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
+ <main class="content">
+  <div class="eyebrow">A little celebration is calling</div>
+  <h1>Something special is waiting for you.</h1>
+  <p class="sub">A little envelope. A lovely evening. A reason to celebrate.</p>
+  <div class="envelope-scene">
+   <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open birthday invitation">
+    <div class="env-back"></div>
+    <div class="letter"><div class="mini">You're invited to celebrate</div><div class="name">Gunn Goyal</div><div class="turn">Twenty-two & thriving</div><div class="rule"></div><div class="teaser">An evening made brighter with you.</div></div>
+    <div class="env-front"></div><div class="env-flap"></div><div class="seal">G</div>
+   </div>
+  </div>
+  <div class="hint" id="hint">Tap the envelope to open your invitation</div>
+  <section class="invite" id="invite">
+   <div class="topline">Save the date · You're invited</div>
+   <h2>Gunn Goyal</h2>
+   <div class="age">is turning 22!</div>
+   <p class="message">“Good friends, great vibes, and a night worth remembering. Come celebrate another fabulous year with me!”</p>
+   <div class="details">
+    <div class="detail"><strong>Date</strong><span>Sunday, 27 December 2026</span></div>
+    <div class="detail"><strong>Time</strong><span>6:00 PM onwards</span></div>
+   </div>
+   <div class="topline">The celebration happens at</div>
+   <div class="venue">AKM, Zirakpur</div>
+   <div class="location">Come ready for a lovely evening!</div>
+   <div class="footer">Your presence is the best present ♡</div>
+  </section>
+  <button class="openbtn" id="openBtn">Open invitation</button>
+ </main>
+</div>
+<script>
+const envelope=document.getElementById('envelope'), invite=document.getElementById('invite'), hint=document.getElementById('hint'), btn=document.getElementById('openBtn');
+function openInvite(){envelope.classList.add('open');document.body.classList.add('opened');hint.textContent='A special invitation, just for you';btn.textContent='Invitation opened';btn.disabled=true;btn.style.opacity='.55';}
+envelope.addEventListener('click',openInvite);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});btn.addEventListener('click',openInvite);
+</script>
+</body></html>
